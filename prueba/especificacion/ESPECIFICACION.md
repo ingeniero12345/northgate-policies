@@ -122,7 +122,7 @@ Days remaining count from the effective date to the end date, both included.
 
 ## 5. Contract
 
-Base path `/api`, JSON. Dates `YYYY-MM-DD`, timestamps ISO 8601 UTC, amounts as numbers in euros. Every `POST` requires the header `X-Agent` (1 to 80 characters).
+Base path `/api`, JSON. Dates `YYYY-MM-DD`, timestamps ISO 8601 UTC, amounts as numbers in euros. Every `POST` requires the header `X-Agent`: the agent name, 1 to 80 characters, percent-encoded UTF-8 (headers cannot carry every alphabet).
 
 | Method and path | Body or query | Success |
 |---|---|---|
@@ -162,10 +162,10 @@ Base path `/api`, JSON. Dates `YYYY-MM-DD`, timestamps ISO 8601 UTC, amounts as 
 `insuredValue` of a policy is that of the version that applies today. PolicySummary has `policyNumber`, `businessName`, `businessType`, `status`, `startDate`, `endDate`.
 
 ### Errors
-RFC 9457, `application/problem+json`, plus `code` (stable, for programs) and `errors` (only for field failures):
+RFC 9457, `application/problem+json`, with `type` omitted (it means `about:blank`), plus `code` (stable, for programs) and `errors` (only for field failures):
 
 ```json
-{ "type": "about:blank", "title": "Bad Request", "status": 400, "instance": "/api/quotes",
+{ "title": "Bad Request", "status": 400, "instance": "/api/quotes",
   "detail": "Some fields are not valid.", "code": "VALIDATION_FAILED",
   "errors": [ { "field": "insuredValue", "message": "must be between 10,000.00 and 2,000,000.00" } ] }
 ```
