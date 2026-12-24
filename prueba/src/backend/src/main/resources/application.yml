@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/northgate;LOCK_TIMEOUT=5000
+    username: sa
+    password: ""
+
+northgate:
+  zone: Europe/Madrid
+  # Quotes with an insured value above the limit of their business type need a review (R07).
+  review-limits:
+    office: 1000000
+    retail-shop: 750000
+    restaurant: 500000
+    workshop: 400000
