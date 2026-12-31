@@ -27,7 +27,7 @@ Use your own pace: commit as you work. Your commit history is part of what we re
 List every AI tool you used (name, model or version if known) and for what: specification, code, tests, questionnaire, review.
 
 - **Claude Code with Claude Opus 5.6:** specification, code, tests and the draft of this README for the technical exercise.
-- **Questionnaire:** (to be declared by the author)
+- **Questionnaire:** the decisions and reasoning are mine. I used an AI tool only to translate or correct the English. Claude Code only committed and pushed the file.
 
 ## Specification summary
 
